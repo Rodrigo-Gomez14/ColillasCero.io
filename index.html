@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colillas en Tuxtla Gutiérrez | Problema Ambiental</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+ <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🚬</span>
+      <span>ColillasCero</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+      <li><a href="#problema" class="nav-link">El Problema</a></li>
+      <li><a href="#datos" class="nav-link">Datos</a></li>
+      <li><a href="#impacto" class="nav-link">Impacto</a></li>
+      <li><a href="#soluciones" class="nav-link">Soluciones</a></li>
+      <li><a href="#galeria" class="nav-link">Galería</a></li>
+      <li><a href="#juego" class="nav-link">Juego</a></li>
+      <li><a href="#contacto" class="nav-link cta-btn">Actúa Ya</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-overlay"></div>
+    <img
+      src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=1600&q=80"
+      alt="Colillas en suelo urbano"
+      class="hero-img"
+    />
+    <div class="hero-content">
+      <p class="hero-tag">Tuxtla Gutiérrez, Chiapas</p>
+      <h1 class="hero-title">Cada colilla<br/><em>cuenta</em></h1>
+      <p class="hero-subtitle">
+        Miles de colillas son desechadas diariamente en las calles de nuestra ciudad,
+        convirtiéndose en uno de los contaminantes más ignorados del mundo.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>+2 M</strong>
+          <span>colillas/año en Tuxtla</span>
+        </div>
+        <div class="stat-pill">
+          <strong>10 años</strong>
+          <span>en degradarse</span>
+        </div>
+        <div class="stat-pill">
+          <strong>7,000+</strong>
+          <span>químicos tóxicos</span>
+        </div>
+      </div>
+      <a href="#problema" class="hero-cta">Descubre el impacto</a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+ <!-- PROBLEMA -->
+  <section class="section" id="problema">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">El Problema</span>
+        <h2 class="section-title">Una crisis silenciosa en nuestras calles</h2>
+      </div>
+      <div class="problema-grid">
+        <div class="problema-card" data-delay="0" data-modal="zonas">
+          <div class="card-icon">🏙️</div>
+          <h3>Zonas más afectadas</h3>
+          <p>El centro histórico, parques, mercados y paradas de transporte público concentran el mayor número de colillas abandonadas en Tuxtla Gutiérrez.</p>
+          <span class="card-more">Ver más →</span>
+        </div>
+        <div class="problema-card" data-delay="100" data-modal="agua">
+          <div class="card-icon">💧</div>
+          <h3>Contaminación del agua</h3>
+          <p>Las colillas filtran nicotina, arsénico y metales pesados al suelo y a los cuerpos de agua, afectando el Río Sabinal y sus afluentes.</p>
+          <span class="card-more">Ver más →</span>
+        </div>
+        <div class="problema-card" data-delay="200" data-modal="fauna">
+          <div class="card-icon">🐾</div>
+          <h3>Fauna en riesgo</h3>
+          <p>Animales silvestres y domésticos ingieren colillas confundiéndolas con alimento, causando intoxicaciones graves y muertes.</p>
+          <span class="card-more">Ver más →</span>
+        </div>
+        <div class="problema-card" data-delay="300" data-modal="suelo">
+          <div class="card-icon">🌿</div>
+          <h3>Suelo infértil</h3>
+          <p>Los químicos liberados al descomponerse inhiben el crecimiento de plantas y alteran el ecosistema del suelo chiapaneco.</p>
+          <span class="card-more">Ver más →</span>
+        </div>
+      </div>
+
+      <!-- MODALES -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" id="modalBox" role="dialog" aria-modal="true">
+          <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+          <div class="modal-header">
+            <span class="modal-icon" id="modalIcon"></span>
+            <h3 class="modal-title" id="modalTitle"></h3>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+          <div class="modal-footer">
+            <img class="modal-img" id="modalImg" src="" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATOS / GRÁFICAS -->
+  <section class="section section-dark" id="datos">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Estadísticas</span>
+        <h2 class="section-title">Los números no mienten</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Colillas por zona (mensual)</h3>
+          <canvas id="chartZonas"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Composición tóxica de una colilla</h3>
+          <canvas id="chartToxicos"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Tiempo de degradación vs otros residuos</h3>
+          <canvas id="chartDegradacion"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Tendencia de colillas recogidas 2019–2024</h3>
+          <canvas id="chartTendencia"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section class="section" id="impacto">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Impacto Ambiental</span>
+        <h2 class="section-title">Lo que una colilla puede destruir</h2>
+      </div>
+      <div class="impacto-timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">🕐</div>
+          <div class="timeline-content">
+            <h4>Primeras 24 horas</h4>
+            <p>Los químicos comienzan a lixiviarse al suelo y al agua de lluvia que corre hacia las alcantarillas.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">📅</div>
+          <div class="timeline-content">
+            <h4>Primer mes</h4>
+            <p>Un litro de agua puede ser contaminado con los residuos de una sola colilla desechada inadecuadamente.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">🌱</div>
+          <div class="timeline-content">
+            <h4>Primer año</h4>
+            <p>El suelo alrededor pierde fertilidad, afectando la vegetación nativa característica de Chiapas.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon">💀</div>
+          <div class="timeline-content">
+            <h4>Diez años después</h4>
+            <p>Aún persisten microplásticos y residuos del filtro de acetato de celulosa en el ecosistema.</p>
+          </div>
+        </div>
+      </div>
+      <div class="impacto-image-wrap">
+        <img src="https://oem.com.mx/elheraldodechiapas/img/28874709/1773587005/BASE_LANDSCAPE/1200/image.webp" alt="Contaminación en río por colillas" class="impacto-img" />
+        <div class="impacto-overlay">
+          <p>El Río Sabinal, pulmón de Tuxtla Gutiérrez, recibe miles de colillas cada año. Smapa dice que "desde hace más de 50 años el río Sabinal ha recibido las descargas de agua residual y sanitaria de la capital chiapaneca. Esta contaminación ha afectado severamente las poblaciones de especies vegetales y animales que habitaban el río, asimismo, perjudica a las personas que tienen su hogar, negocio o escuela a orillas de este emblemático afluente".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUCIONES -->
+  <section class="section section-earth" id="soluciones">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Soluciones</span>
+        <h2 class="section-title">Pequeñas acciones, gran cambio</h2>
+      </div>
+      <div class="soluciones-grid">
+        <div class="solucion-card">
+          <img src="https://i5.walmartimages.com/asr/9d8b18d8-54d6-4c7a-9952-84983e4c0d1c.bf79f8bea7185bcce466dd0dda34072b.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Ceniceros portátiles" class="sol-img"/>
+          <div class="sol-body">
+            <h3>Ceniceros portátiles</h3>
+            <p>Distribuir ceniceros de bolsillo gratuitos en puntos estratégicos de la ciudad para fumadores conscientes.</p>
+          </div>
+        </div>
+        <div class="solucion-card">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&q=80" alt="Reciclaje de colillas" class="sol-img"/>
+          <div class="sol-body">
+            <h3>Reciclaje especializado</h3>
+            <p>Contenedores específicos para colillas que permiten reciclarlas y convertirlas en plástico industrial reutilizable.</p>
+          </div>
+        </div>
+        <div class="solucion-card">
+          <img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?w=600&q=80" alt="Educación ambiental" class="sol-img"/>
+          <div class="sol-body">
+            <h3>Educación y concientización</h3>
+            <p>Campañas escolares y comunitarias en Tuxtla para educar sobre el impacto real de este pequeño residuo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="counter-wrap">
+        <div class="counter-box">
+          <span class="counter-num" data-target="87">0</span>%
+          <p>de fumadores desconoce el daño que causa una colilla en el agua</p>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" data-target="4500">0</span>+
+          <p>colillas recogidas en jornadas de limpieza en Tuxtla (2023)</p>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" data-target="12">0</span>
+          <p>municipios de Chiapas reportan contaminación por colillas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Galería</span>
+        <h2 class="section-title">La realidad en imágenes</h2>
+      </div>
+      <div class="galeria-grid">
+        <div class="galeria-item big">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxQTEhUSExMWFhUXGSAbGBgYGB8YIBoYGxodIBoaIB8fHSggHxolGxcYITEhJSktLi4uGB8zODMtNygtLisBCgoKDg0OGxAQGy0lHyUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAEBQMGAAECBwj/xAA/EAACAQIEBAQDBgQFBAIDAAABAhEDIQAEEjEFQVFhBhMicTKBkRRCUqGxwQcj0fAVM2Jy4UOisvGCwiQ0U//EABkBAAMBAQEAAAAAAAAAAAAAAAECAwAEBf/EACcRAAICAgIBBAICAwAAAAAAAAABAhEhMQMSQRMiUWEEcbHBMkKB/9oADAMBAAIRAxEAPwBFlqNMZqk0MFqEqxJ1HSUgmwAG8QJwNxXNJSC0JubmDvOwj+9hg/L5SWFVvhUHTa3U3+cR37YX6VXMGqUrtVKAXVFpKrQZDEksRvYgzbHDBpkW+2SPhnCw1ZS2mFExqIOr7pAi4BFwevPE3H+C16tam1FNS6PjJCr8RMEnY+pd+vY4lzKkjUqajMkgEyZETyAmOXvjKvGaijQvrcgBm3G4sPaAJ2+plPUd3RoNt2T5LKJSRS4C1Akux9UkH1erYIOgM2vhanirUG00v5Y+J3JBPsAd/njWfzD1Bpd5UD1k9fwgYEzSJTphHVr7U0gFFvdiwu1sFNSdyMleSOn4wq65ABXo0vI92JIPcEH5WxY+HcUFQeZa+40zHS25jp3OKc/DKbj+XXCn8NVdH/cCV/vlhv4d4NWVrkQdgCG1d5BgD9ZxWahWAzS35DOK8PXWpkaVGwMzedII5eqOsAfLnO1DqbVew352H9/LDHilR8qoNyxaCBY3B3ET9zly98QZDj1JwVrKusbECxH4ZLb/ACwiUlsCb2V3I8FfMu2myrdmNgBglBTpEikCxG7tz9hiyf4kCPRSgH8Rj8hgWrmgx0wsxNhyGBLkWmxe9mcHWUNUiIE37zH6E/TCn7TV1HUm95nDPi9V6arTB/mPfTHwgfvNvkcb4ZlyupmOpl3P+rmB7fuMIli2b7O6YCU9TkLO9+XTFeznFqL1QKZgDmdjjjxBnddj8PTC/LZZHB00pI74rDiSVyHjAs9BdZAUBmO0YKGUNMzUGmeuK94ezgo1gz03AG2g3U9YO4jli/NRTNKjBiKdzcaSTt7iMJyRcdCuLTwB0qMU9a/CSRPf9t8QZWkQSZmcC8arihRAo1lIZodLljGxnYL2i+EtHjB2gHCtNrA74pdbWizZrh5f1A35T1wvq8JrKp0QSd2m+G3DMhUq09Ycr2PTABrtqKmbGJ9unXC5+CVMV5XhLBgagMzh8MwQIAwvfP01MPUODcv5FUemtB98FxnMapMiYEyS0dscSg74gz3Aa6nUlXWvSw/TCOs7IYeQe+EX432ZQHdbPU1wLmuLhRMfphaUpMJLGcAZqiCYDSMdEPxoosuNIs3B84tVj6QPSTIPORAj21fQYYEBFJZUAG5gnCvwxw/SCx3O3tiLxXn5/kqdviwFFOVLSFkhnnvNFAZmlTp1qMf5lOWC9dQsyxzkWwryfiPzCF+Fj0GIPD/iNsi4dLgx5lPkw/ZhyOHPingNNqX+I8PgofVUpjlHxMoG0QdS8txbFVFBWHlHLO7bnCniAIBnA+U8UCIdTPbDUZP7VSJRoOD/AIvJao1aKrXg3GJcmFPxDbHP+H1VlSpt2wTlaGm5xXFCZs6+2E2VYwdTd42B+WAqZE98R1CwNjhHFMLSLmaskIDGr0gdf7jEapeSLdf7226HETsGqTq8vSkyo1QZ3jlacMjldTB19SwzOU3QQTMc45AcscCS/wBn/RzOOMHGQZQzppkEACQDc73I2i0e+IWpU5GkBQDBiw3t/YxxTzOhSPxX1c4PbkY/XCrM5tqTrUB9REKAdgdxHUwb9jyw8fc+gEPn4bTNRFS7bgsfSOpA259yfzxHxjw7TJs7Fzu0zivpxl3IK0ybyRq0iDtG0e98P8vmG8sC5Yzdje5sNtgLTGM4em7suuVJayC5PhNOlvDMN3YWHsOv1NsSV+Mv8GWp771WiT9bL8/pid8yQukQLXO84GQFjCgk9sb1c3tkbX7ZmWqFVh2LOTJaSb/MTtjupSdofRYCFMAWkm3zJxqpkmZSFDEg+qDt/Z/TBeZc08vRAMXKk79T+2NFOWWDq3sTPQrNf4V67nDPhGVC3Jki5J/LElbKwqkuSSduRGOs5l/5RpgwX3I3g/8AFsZ1fVIbDxFAmWIqValeZEBV7ETb85+eNZLOqztRIimRp19GEyfYnniJ0TL0fKB6sZ3JPP2FhhVlKqMsjV8trYtFXkpDjTywHP8ACanmMoU264myuWenbcnpi5iujLTYqDboJ/5+d8ZmjSpxUddKfdBF3PtyHfFG8ZLJFdynCGca2BRfxNuxNgFHMnDHOUdBFPcKBfeD2w/y+b8+oEy6sVIA1MoBBPpAS/pEEkne2JeI+EjQQPWrUwxayzE32A3PuJwKk1bNaWyn8eoWCDYLLHmScJ+A8HepUAUHSTGqCYHOOp7DFwq8IFSaoKxOn1P6QwtcC+9r264c+D8oy0jXq/FU+EW9FIdIsNRGq3LTiffGCcuS1g547mTRoz/liNKLYsffkPYTjz/NcXZAWALdTht424m1SqVBsBA7T+5wqreWh8r7wAnnJNzbGhBeRYRATmUrCWSO45Yhp0gj+lwexMYIzdPTVWE9JHLnjrP8OBhlXTa4OLRjWh6oc0+MVBTBnS20bqcF0OM0qqHzUEDcgSPfFY4Xn2RtJErzBviz5HK0KhLU4ViIZR/TCyVbFlXkjr8GpvTL0WBXtcf8YStwghwGXSOZ5Riw16f2alKKdQNwvTvjjI8X80MaijQBdtr9IwM1gydfZOcytGmCBciFGKPxQRUJJucXDMZZa5SrTcOF2A/phJmuHa6wDiJxoJRwNFpr7EFdwzYtPgPjzZZzTaTRfcdO4HUdOe2F1ThlOPMpkxcMDyM4EgDZsVYasc+P/DiUKn2ihehVgjSLKxE2uYVhJA5QRyGAeH8Rah5ZGzbjtix+H+KI9M5PMXo1bKfwVCZF+jNBHRoPM4rHGcqaFQ0K0h6VoiJHI+xF/ngbNH2ui5vkzUpCrSaeoicIa+Rd5kgfLEHhnxOMuwVtRpN8QPLvg3xJUejUBpkNSq3Q+/LCe5Oi0uryhXR4S4a18WLL1KSKFel6udpxHTWoKaSB5jbAYypVVDpqTq54eybQupZsioxUAryIIPyUA/mYGCZVDI9Ja+lSY+m3TbA2YqhHBgkt97eI74I4XkHqtrIMcp6dewP54455ysHLOV5R1TltvqdrYYZfKaTJUB+Vr3/vt8sE5haeXjzGhj8KLd2/2ry9zhdmeLwL/wAuxJQH1dZZh+2FimtInkIqIqmWufkSP2X8yMB5nOgSdo5C5+Z543w1naGIXSfxA7cgLi/fD2lwdqimqFGn3mPnuB74f035yMo/IjRQTNQsF5DmZ/IYPTh0LqRtAMxeZjpjrOcARhLtUEXsYj++uF9HiQZmo62cgfFygQL/AOq4E88JKNK0daUYw7JBa5qqsGm4GqdRbn0/f64lzNU/Z1IQSX2UQOct2Eg4UZ5Q9ZUB2WYnc3kiPbDRDFJKY5C/1OApdI2yLl7TvJUZ7gCfYD/3iOnFR2qFHBU6Vmwt94D35npienUIIIMQQT32tbfkI+WOeM5UkrVL1dYJLjrPQde5P0wOJN/9EiuzK/nOIIzsjL2B2NrYIyo8tVpUdJL3AcSTPK2+DV4L57o8BVFyW5tyFv0xxm8nVpFly0LUJ/mZmowHp3KoBOheVhPfHSpLV0ddKKyP8hwd0p+aQr1R8Kk+hT36sOmKpmvtdWqwZPXq9TOZgdZ2+Q+mH3CnqUaJQPr3JIi7bmL2PLCnivEWUanYK260wTKiJ1VZ5i0JHc9MLBzlJ1o3Z1guvgvJ1hTCU2VWU/zapGpi5E+heWlTAn9cXDKcJpUJqep6h3q1Drc/PkOwwm/hrR05KkTu0vff1mRP1xYuK5laaFj7AdT0x2RhGKuWTnk7Z5Txzh5rZ6pOoUEYa1UH1t0AHWVk9CeeGvFOIRqppcIt46myoPywPxfP6AUQetgT2EmSxPKeXfFYGc8jL6UqirVqMzkzMAQLfPHM/c7MouQWeEqkisRUzFT1aJAC++FGY4BVes9SUQgyJIM9Nj2xxkqIIGYqVGLHewt13uThvwnwzT4lU9FbQFs1QgC/SOZj9MUrNROro0rZEnAagYOUDCNgwse3bE/GctVp0hpSZsQVmB1x6Jw/+FWURINSvUYiNZqFI7gLAGEfHvA2ay3qy9eq9EC41AsLcwRcdxfth+skidps8wNGor3ldQtI37YJylPSQ7hkIsABEnrPTFy9TUlNapM2uoN/pgHj2ZQ0lpJBg+toiLbg4GfJjKfElhA5kssntjniPDUq04U6Rv6dj7jCkoqoKiOpXnJnneR0xPk6tbzGFNB5cahe0dsJ1e0Sa8oFo5dqRAWxG5Fv/eC6ecYwai+zL+4wUuYSqpixFiOYPPCt6NSkLPqXb1DCpqWGZSUlTwyT/DoYwfS2+OzwBfLLKCx/TAdHMMgBUKATJIaZwbS4qNySvcHnh6aKLAPSpaVWwi4cMMFcUojMUg7CalNY1Dd6czfqVkn2wNxIFxMyCI1Tgzwwqq5SrVGlh6SLkNyOM/oa0ytVMgQZHqT9MNuGudHllhUp7gHcdsa4vkRSJKAgiZC3E/0/aMLMrnCSDGk7Ty+eG2greC65DY1nWAgt2whriq7FtS364YcKz7AGmYhiJG4OOc/JclaYC8sKmPJeTjgfCC96tQBVudTCEHOx3bltH0wXnfEKgeTlARE+oCW9xqED3Mn2tiLM0Xc63SJ212gdALNH5Y3Qy/ICW7Xn5Rjk7+7KPNbSyKqWRquSzEUw3xX1O20knr88ElaGXAbSJ21N6mnsDYfTDFshmCCRQdQOZ0/lBOFYymXmKqOH57hvoW/bD9m378IaMm9gGb4m7kwZU8gYP9cM/BnEa9OsAi1PLfdSGCkwOZEDbEVXJ5TmaoH+paZ/8YP5nGLl6CfBVrC8QrwJ7AW+eOmPIksF4wtY/gdcQ8b0vtXkijKD0uyHUQ/3iBs6CCCBv77h1OGJQd2pkaGUFEX7ovMHmCYidtjtgHJspDL6gs31sskc40qFBjYkn2wUH1EiiKlTeLamN+qjvvy54jzO8RWwSg0sA2YJvpElyAWN7bW5FR/XDHL07qi/+gNyfy+uAOG5OpJeojLoBXQw0lmmxHI21D3jE+aztOkSlSpLnemtrchqIxCfE3S2CcawjjMZo1aqJTBNJTJaWXUw+Fhb1AGCAN9+mHR4qQn80IGHxEk/ULuD84xXlzFU/wA1l8tFFlUyagPMnoYH0OEvENVZDWdv5evRC/iiTabkAY6I8TaS0hlx4yW3OcWZx8aCfh1nl2RNh3wqzDJpLVGerVU2BV6SNbYDmB1tM4Q8CQM3kuyqhJu3KRuI522wVmKFahJWqKtENpWonqAI2DfhMHFY8UYu0OqQ54PxcKTrKgmPT8MR+GLQAPfHddUelXNNS+k6hrN4JjUDzh9/cYS5vjuqmNSh6muSrAFNMfkwMbb26Ya+GeOJqZWoQGphVifUBUUx05sZ3OHcayHs9HrvCuK5XLrSyjV6YrBFApi7WXoJ6HEFWnVzTlgCEXtt0HdjigZHL0ckGrtPmOSFVjJEmSoO8EkFj3jrgPO0s3Tf7WubzA1ENppariLAhSVVYESxM++BJ+p+v5JdcillqLUq1P8AMYuxOqdUTEAbQB25YmyuXCKBaSNaifuMfUt4uCJjucQf4XVqDWLaiSQGuL+8xgbMhwKYgtE3gt6b9Pn9DhZrFI6uL2u2GcSyjVDcwD+vXAlSs+XQUqBIE63ZZlmiBE/dGGGWZags4JI9o+uwvgalkyHJe3W9gP6YHG8DfkJt2XbwP/FMoBTzatAsau6iTzPLHr+Sz1OugqU6iurXBUyPqMfL+fyjkHStp5flbbE3hHxHm8nVimzFd2pnaeoB2PtvjoUjlcT6F4v4VSsNSk06nJwJv1K7H9ceS+J+BZuixWvSEXirTk037mYCnsfzx6j4S8cUM0iAui1istTm6mASLgXEjbFizjAi4BBEEESCOh6jBcbFumfLtBaTakZNLC5IMxHUYKydarRHpaafJlvp7MOmL/47/h3TIavklCst6lHcEblkO4MX0bHlGKHlMuoCujMNVvTcN+0HE2qK3ZunVJU1NShmMyLTp3+s4Iy3EZJDD5i/zwFxWjq0ro0pEhoNpuSIxLwHJwW9V9oY/PniHJFNWVjxxm+obl+G06lZBMBmEkGLf849PXgmXqJ5PkpoFiSP3698eN1M4TV9BIXVBXsN4EYsHAPHpy7eXVVjTnc7i/8AdsNC1slJOLrZc638MKJBbL1KlFjyJ1L9D+xwvy/gHM0KgqmklbvTMH30tb88XPg/i2hVRWSqjAjkdux6HtiwZXiVNxZhPTF/TiyPZrR4x4l4awJ/kvS7upAnrPIXg/8AAxVfJo2DFd4MNF/brOPpo1AemE2c8KZOqIaggPJgACOlxvHfpgek1oouT5Pn2mwoyqNaZBI+owxTPBhO3zx6bxvwDTFMwUqCZiofLMDkCoM/QY884l4dZahWkqU1H3ZLfmTiclWysZ4+gfM8Xp+YQzjWeRYA9pbZf1wfTGZ0aqRpopH3Rc+9WG7csJs7kstqKvRYruKtO9uhFmB6744p5AU//wBfMhAbaWOgwb2mCDKzMfriMYxWUcKS8G8++dADMr1CCdRV2cRyECe/K1tsJW4s2qKi+WYiCI+ZED+7zi05bMZtRcioAfiMNbvafmOmM/x0u3lZjKhukXn/AOLD98UjXwVU2A5N9caaqbW1NAAifi3E3tpNyBaZxwJ3qZdkmxdVBierASPfbvgipwPJ158p/LboNj9bb8geWOstwV8uPTmXH+6jqXb1RFUzHRgJtgdYt/Y/aL+hX/giss0ahJElgfVqIMqtiB136A4Y5bNGyBKghYKICxME3ECSp3Mz0wv4o4DGpSqF0Ox0GkRAPpKdyLEGD8sb4d4mpMRTzKyvJ4uh73uNvbDOMv2MpOLvYb/iqhgUcBdIKwI0giWiCLwItcGSJwd9tQ6R5bMkGQ4aqumIKy8lBMcxiPifh+mQHp0/MRxqVqTDXcz6ZOhl39Me18J8qGp1GLMxAosQwUgemWAg7OLyp2k3xuqKqcZaQ6yfCqtStRoUT5YMMXHpNNV3YQY0+oeki5C49dqeFclmKK0alEMirpVjaoBsW1j1SffHitHPOlZqtKqKlmmnMkAt6SGn2EGDeMXzw546V5S4K2ZSII9x074tx6yS5E7BPFP8G3Mvkqobn5bwrEgRZh6ZI6hb88Ug8A+zHys7SqpYFabfyw7xcB50nbcNzx73w3j6PENhrVelWQpURKiHdWAYH5G2GcfgRS+T5or8FJOujPlK0wrLWCtAkEgk8xeCN74aeFODFSMzV9TG1FAYLMfvE8oEntv0x7DmvANAlTQq1aCqxbykc+WSRBlfi0kbqGA3tczTOI8Bz+UcvVpmtTgLrpS9pJJKgAqbXYLG3y5+bslgrxqM3TYNnvASZrVUqZhxVPwEAaEHJAs6iAeeoSbxis5lc9w2oPNTzKO3mKAwIsLNHoMcmAPvvi98K4orgFTI7Yel1caSBBEEG4Py2xwQ/LksSPQn+JCvbgpXC/DNfiCpnsoKdMMSACWXUVJVtQC6YJDbRjnjHg3PMh1ZNgQLFWSoOVgFbV+Qx6PwTMLlqYpIoVASVAmBqYkjnzJw+y3FUfZhI3HP6Y9DinCawcHJCUHTPmKvwPOZaKr5WslMnnScjff4fT2nDSlmVr6RJ+IamZhMT6zDvMC3v2sMfSa1wRIOIK+VotGunTN7alBv8xvij40BcrSo8Aq1SqFgJIICqIJYGbjlAi9+YwBmeF1KkOqjUbgaotzMbj8se48X8FZN1JSklGpuKiKAQesbHFfq/wALKRWWzGY8z8YZRF/w6YgT1+eFcHeBlyRa9x5FQ9TK3mGlUX4ai+kz8+2xNjbFgreOuIUUFKvLBRHmCF1DrPNv6HAHF8ifOq0nC6lqGnq2JAYhdX3SIgxfEmTaqKRp1kDkbNYggAbxJncbcuuMpNAlCLCcl4rrMRCmCw1EMfUNj3nuTiDMZVVcFGCKxuWkoOkzf6jHWX4eo8xl1oZkBlhZJg8idI6g9CME5mtTRDOlydlQNc82hlX0zFsK5GUPg4DFkDMQygGCpDqQBYC/W19pGK5mMm4cko45wl7Wv1i4w5qZ/TBRlm406ogjaJuOhHtffCulmMyzMqLO5DEgWNiR12HfCou+NR2wzhtNWUMqaeuoXPOcE/Y1qX8vUPxNYfnc3wPkuDVnu7sP9sJyNpN9/wC7YsWXZqaqpqAkCCRDEnkSB/TGbEx4K3m/DVam3mZV9DQZWSAx6XsedjjjKeK8zThaiurDmJH5Hv0tiytmnQlmEoTAMjruVgkX+onBFShTrrBCkbggbNuCp5c9vbGU2TfHFmsh4+zC6QwD9wdLR7Gx/LDvJfxMpkhXlW7iP+PzxRauRq0RMFlH319QiPvAAkG3IRg9cvl6rFWKydrEDY6dJibi8YdcrQnposHiXxc1SrQ8tx5RB1Hf2E9ZvhfUraiSXnpflgMcDp0/SljzEBpNoB1Te4jbbBAo1RZRS08pS/8A2tH5D2wkpdh1Gij0OMMoU1BIJ3B0/K9sN8voriF0tP3W3Hvy+eEuZoL5SITpMkiRJta4+eIFypFWBKNEzTFoFyYPbC+lFnOuK9D08OQWGqm3IqYj2jHKVs6AAKgrqvwqwEiTe9j33xEOK6IWrLdCN/mMMatVlXVTKsCZgi+24I/TnOFipIzhKDpg+Yo06mk1KIpsJkKdjyaNyptPQj5npeKlAigqALFagdS1upMTb++QT8RLNpFBnv8AdYn5m1vmcMFoqwKkHUR6ku+x3IExE8uuHy9ofqmjdTK0q06V01GF1JMN3IBh9/72xXK3ADMbNyFwGHUbzyEenf6O24ZB0CpRp/7qnlmR2dVIwTrqKpXMISv/APQXtHMrIawncHfDJtAUZL7F/C8w+WpaX0shGoKGBB9UOvaopI2vfDCnWZz59N2ZAYq7CqgCtCmbEXsTeY5Y4qaH8rTHlJBHlnVrYc55MZ3O0nBGRlWDU1UbByTDQ0aQ3IrBud5nocB03aKPLTQIKSN/MogOu58sFHXY6mQHVz3XVgKtWpaUVirCxQsZ2JBhlggzytJAuMS8S4UFPn0JXX90mDTfpPL67T8xvtjhv5p1mDc2YECJKk33A5EjrbFIsCkw3zMxlzqpVQ62MsxdYImNUAgg2vtYXucWHgX8So9FcFGG83HeD/x88VLzxdqLlbgHdAWnbbTImYN/V3x1lyKrrTrU9TEf5iehgANzCiTMbk3B22w3ajdbwe3cG8XU6qhlYEHY4s+U4kG54+eKXCGhlytcLUDMCrVBTLwLf6G7H079sS5Hxbnck0ZmlVK7Sy6YM8j8LD54dTsSUHFnvHE/D+VzB1tTAqH/AKielvmR8X/ykYr3EuCtlUL+aHQdbPA3MfCx9o7DCzgH8QaVSAXAJ5G3v9O2Ef8AEnjzVQEpEMSGG4ESpUH/ALjiPLwQ5PGSvFzTg94LNSzSldU2iZxXcx4xoayqU6rnbzFCgHf03ZSwttI9xisZbiWZXLCi3l6Y0s0ySNrGLSOY+UYWPn0Q6tVMMNrA6RzAk/tjm4vx5xf2dU+eLwek5bxAK5NNqr0Ky/CVuKiciQwveRbSRsZEHDTI5nMg+jM0nN5DAg77Eajfbl9cecUfNzDoUFPzCAiKxChQSCCwaYu8ncwTblj1bKeGs7ToqgzdJmG4NGAB0VpLC/WQJsIgDsjdZOOaSeAfiniLO0EL+QlQATZyAABcxp6TzwsH8S7MKlJldfuhCNhEEloMsDcRuPfDLM8L4oPhqUuewQ7zYlkBPLaB26VrjtDNtR8nMqEBI06RTLqAAQoFwyyIBIm245lyaFSKizmu5r1gEr1CXaxCmN2EkgiVI0+3vhrm8upMKSzH0iackiY2O47qZtIIwBmMsEVFqjzUUsVgmmyW5Qbmfu7Xx3Q4i1PStQ6lE6YMb7X+YlQbzYjYyZVYQQnC1gnyACRJYsfSQIZdMxuoHISWOxAFcz+UhZokMZJYLeLC0j+zfFvoCkU1MyvPO5uCBt8SzKiCeViQYxJUomoFnWQIAUjTAYjaTqAKi9uY7YQeyiUc9WAYmRedhvJmRzmdjtbD7gPEzVDWlgwbTaYOxERJkkRbc9cPBwBCAZUE7ntuLxv0n98JqvhV6bipRqAG9mLAECJMjoYNrd8Dsisc7H9VSF9aKw2tOomN/UQsRPew5G0j5hLLqE/h6jnHbcTjnhXppJTktp+KxaCRNl3BtHOOeAOI8POqQqsBM21wAbs0HcC3Sx7YUWSoORnkxTAWRBLiCD2F+Qt2OFn+GMlRmouFk3UCVJNjEmAY/RZwVlMyXXQCAZXUBLnbvZQJBkWtiSrSVdLMrVYGkCCZtck+lQwty2HM4KEaJ8tUBBVnaRNnJmRINhbl0wg414edi1SgxFrqVj5qY2nr2jFhRWFlAWGi8WAG0AdY3IxOKQhiTcGCQoQT3+QuZP6HBs3gqfCPEKIvktT01ROmbguBb6nD5aoPx19LDdVIXTb4YYSDfn1wUmVUnXbWVI1iA0E9R8jvOFuY4R6iSQS1yWYIZO8i9++ClYGUylmvOmnVTTqOlHFm1bixv0uD0tiXMhRWZ1Bsig3uDsec/wDvthhlKysBrpJqGxWxEbEQOVvpgnI8MWSQC7nZmIIJ7AGZ98M6awJxNRlZV8pw5q1RjDxNhBAj/cbX3w3daFGmVqHzNN9CtOn1W9XbBOdNSNLH0r+GaXXlcH5xjvhVCitJv5KPAvq3YdCbzgNoDy7aE+a4+pHl0lKqTChBEnltuTiDgubWmz061JiechiUE39IgzYyZtbDfMZrLAEHKtTggyjCx5EEFSPfDLLPSJp1FVqwY3JX1rcjVq0zvblOCpIevgUcWoPVWm5U1Kf3Hpl+cWIkwxsNr98EcFySsQKbulVXupIQ2EgqTRmZ/wBfLFgbhiq+qiqqp9XrYrB32JEAGeXLEHEs4oRtRhos1IiQeXqIU8xg9jdWwHxDSOV8tdJLOS1SpAKtcAEFbT2OncWx2c2/lEVKjoNpLagDBCEAmDYSPlgRKqgNpYvqUErUcFWPOVI6G4wRpLEFStgbatAUseUyABaAeQ74VpPQyg1kbUcnQNH0qQAs1VNqamPWdT8xE2sO2AuO5jK06Y0+ax02AJCgRAItotAvubk41kspWQRCOLqBqUyrKwKsrGGEGLn9MR0cqTC5hTTRrKQ2nX+IEXgX5WPLG1smr2B5KjSqKsMW/wB5awO8FTMDfaZGBn05diV1avUB6W2AEKxLCAPUdQH1m1r4R4WWqrfZKKsyAjzHYqCSDt1M/IYr/FcrWQtl6oZaux9JIgf+QN/pjZf6OhOO1sFzfD6deaqMyMYLaDMmBeDu3zvvOJhnMzRXST9ooR8NW0rIuCRJEQCGBIm4GB+C8LYGpSprVaq5VQadNnCgNqNrxMQb7DFtzXgjiCI1QUleVhlVgS3QmmbTZQCCSJ6Th0micuss6KXxNaNUlqDPl3RZakRYXiRy0yRtHxC2ARm8whCOtzs2nf2OxP05TgujxDynelVohTCq6sCCAIgFdiR8gbYeU+B0s0kUHCRsq8unp5mx2E4ZvrsikmU6uK7m0iJ5g/tbHov8M/4a1Hq0s7XOmmjB1Rl1Gqb20sICQRfnyHMuvBPgXL0nWtnayVqqwUpmwToXEkM2x0mwI58vV6NVWEqQR2xRIST+CleJ/wCHlCsPMy6ijWUenSNKNEkAqIEyT6om+GvhDKNlMpozNVS6lndtgFZiRJ2sOdsa8W+LqGSpl6jgHZRuSYNgNybY8m8ReJq+fYUYZQratE6Q3QPFiAP12nGqKdjKcpR6+CyeKv4mGozUckxAkq1fTPvoB6XvhDli9WnDAsYuSCdRgXLN94gjcjlywh8L1FWoVqhFltNislgSNBaJBFz3HscXGpTqsdK01KKIbV94gECABtI+G/v0jOTHjBIGq5UmzAEG7HUWkkRA5EwCOt+1xuKcNYajT9OkgkER6L61XUewsegG2C61UKQrsFkRBsUW9iSOV/u3m+JKeYSFMVBMgXJ623+GR0jE8opQryT0wahpuVYGySpUkH1KdZkAXuQR004ZUa1YmLKORZrA2BtIIldQMdJg4R8b8Ky75ilU0MbsHJ7Wmdtvin54m4Vn9KmlWIQgHTUC/Efi06pO4nfeLcyDvQP2WXLppg+bpgQVXTpJmXEkEm4HO8E9ccnJ02/6WqJE6QdhEQTBYEix2jtGF3Cc3R1DSyl9CyCQxJ1AaSVmYlbixGkzhnXzKqbkLIN5gAC4MDnuOp+YxNoqnGjMrRdTLsApso+L1EztAGwMCNxjf2ljbVIAkwLzaTEXEGCOxJ7CUc+KiltJ9jp1ekzEEgxtzG/ecaoFtJZtNNQATr3t9+ATpkD22wKNaBuJeH0rXU6G+6afquPVdZO5UX7dsK6PFcxTYJmEQSB6w+k8okqCYgKJERzw3XMBnDxq0gwFTWTLBr7DSIgqQ2/IY4q05B1U4OwFR1Qx+KPLIP8AtP6HDq/Ikmm8DOkymnrWIOnfsf8A6ye2+Iq9e2qCNoDEzadRkgQbSARvPqg3roylShqqZap5qn46QN9Mk/AQCCNR+EC8YMyXFqWZBYKVrKNRpsTtYegwNSidh02xqFsbVM2ggFgzRsigzECLzpBEC15264iWmRYpWJFrJMRaLJaOhuLDEdIOykArTmzFVCxcg7iBaCBtAHWwOX4eSJGY8ub6S7flI2/I788Gg2Vn/Ecy+1UKT8KqgUSepuYwRmXKqDVZ1aLjWWM9iNxOJqmUdhB0+4EHE1HhKgBWkgfBO6nnfpjOUSClBGtaZpNCj/8AI021GBUA3+fywZwPKTRcMtwNJBtfoYvGFx4SdQYMQw2I5Hr74siZh6g0ELqYAMRzPXAuPgEuaNUKK9MppDU8upMASpqwR01HbCrMZ6t/1q1WlaP5YCpP4SogxbuMPc3wlAdLtJHMmd8TjIUKn8sOHZFk9Y54Nof1E/kqIzKbHQWK/HBmRcen354i4u1YlQt1KBi+8kdeYa23tiyngGWq7PytGOH4BpWEzJj/AFQR+nywdjLlSwyl5Th+YrP/AC1d2FyBEwed+WL74e/h/UJVq2YKAn4EAJ25m4n2GJMjk6tNvS69QymCDzBHMfpGHeQ42wbRVBUkwGAsffpheRyrA/FKN02PMpwmhS+BAT+Jrn6454hw+nVjWoMbSP074XVPE+XSqtNmkkxb2mPfF34BmKVRVdACTz5jE+PilyZKcnLGH2KuA5WqrBANMD0mIBX+uHPFuAUczoNenq09CVm2xg3Xthlm6eoSLMLj+mIV4iujUx0xvPI47ePj6KjjnyOTslyOSpUU0UqaU16IoUflicuIxSeNfxBy1GRq8xuSoNR/Lb3OKPxTxvn6400UGXp8i3qaPkYGGbSAoyY+/iN4JyeYc5kVxl63NjdWI21LuLDcH5Y8ir5p8pW0JXps24ek2pT/AH0N8WSpwAsQ+ZrGoxM+oz+XIY3nPDFCosCkQfxLaPmb4T1UOuN/IHkfFzAfzgd/iQcu9+/LDjK+PzSvTZieUghY6kbxir8S8NVaIBpkssizC6gHadoPyw24YaFRyGTQdwl7g9zuLYznjBlB3kFzFL7VVFbMZhWeQQpMKL8gZsIvh/w9KZMimGckyxghjNz3G3ywxocFoHSyUxB25AAdtsazPA6Bv5SkjtJt74i52VURTmvC4d2YFF1wKqmSpP3WFpBHUTfC9M7XyBC1AatH7ocyVuP/ABi39w+p5OiokJoN4AMnt7Y1l8xrU0npM4O5iYPUTcHGUmzM4yXG8vU01JVJJAgCVPOQwkD1N8m98NstmlZSZG8SOZ5GL8v3xXafholZp6VJMkPBNuhEwbYByOe+zVAlVXJsGUEWA5m17YzV6BdFlzuaVNYEGwgaZj8R2tFj3vgSnwlXDAo+ltmDgbkljpYd/wC98NqeepeXqp+pZIsIvN9/fEP2wsCRlyx2mI5/39MLbQdla+y1MlprACsigavhLKLSw5mwIsRYm0Ww34VxLK5jUyQ1TeDF7b333wXluFsSWWnSpyZYSxn6HfFZ8SeGTT/m0YVxJYKYBEyCL8rbW9sG0zVRZ666Z8yoxV90QAmBtBvG/PsMBUXVWIp0nIH4zaTc2G/Id7WthRwjxW5UJVps7rLEghZHLv1+mLBS4xTeNL6WKhtLQbdJ64GUFMyrTr1QqkFPxrI08vnvNv62ylwtA8NJaIlRpBB+ICeXWSeu+J6nEQsKW0sZgmN4nlAjl88LqPGGBImSSZt9I6frjBGtLh9MRpj0fAJspjcfID8umBOL8HWrBWFqqZRxKsWjmZi4O5HI+2NPlHLB3raVJkAn9hEf3bGqtJWBd6peLQTuOp/sHAVmFtHP16Daa7aghg612DEEmYuZg36fR7VdWIZQGBAMgzPe1sB13puFUrUMWlIJG8/F+d8DUuFutqVZ0WdlfRfmSJicPsRizNcRYEBEluYnngnK1WZwrsEBEknl2wLW0zAIB5xgTM5Yt6Z1DucL7TnSh5RrOeINFZqOnVeAw2M7HDKvxY0GQgSQJwlyXDf5ocnbljjiGdJrMCthYGJnBqPgyhHtgu32mjmk89Ulh8QG+K7RzmVSoKqmojr3+oIwPwOuyEuhKkHZhAYdMO+KcApZxfNpaVqj4l64NUVcbzYuSjlWqF6eYCajOgmwPOPc4n4sQiga0ZT3m/WMVw8F0MfTLJ92OfLDTh/AnZg1XSB0/rhsJGSkwZuKgCPNWeoGIVztSSRUaO8kYecW8OIxDpAYbAbNgShnFpa/NQEm3tHTATGcfkjqGpBCklhGkkCIi898H8E8SVssQXB76LifbBdF0dZVgR0GJKdBFb0rbq2Cp1oHRDrN/wASsw4VaFH1EXapYfQYrPEnzNdm+0FypOolTA9rcsNsimpjfUOkRHzwUHVpBMDmJxnyNm9NeBHw+koAWnFt7Cfnh2ckChOqWO2Euc4UQQ9F57bWwVw7jIA0VFhyYsNzywv2hkM6CkfcNucT74leuoO8TuI+mBatZgQskE8hef6Y6ZlAhrAmTqPPCDEtXOJexNtgMLquVWqRqpERJ1rY9pGDznKaiYBJtYSMd1Mw+kaFOo9rYKbNSES5ipk2Bhmomxn7vcdsNMuqVVDCoGjYLz98c5jK1WBVipVrEHliu5vhjZV9VItA2HXDbBosz51EJA3/ANI/K+JftAcCFYnlI27dMLuBcUoVhpYBKgOx69sWA0/SfVOEeBhJXy9Um0J0vuO8Wx1X4YlVR5x1MOarB2688GecoJAEmOQJvjgZ1iCAkR8sGwNCv7GcuNdPW1O+tYFjyItt1w0yuf8ANANOopHOOX/OO8ujFSvmWPxDTyPKcVjifB6lBvPy5HpuVmZ+WDsGUWCtxFaRgKXJ5xJHXEmWr1Kph6YWnvLD6QOWFfAfEVKuSpApVOc8z2wVmq1TUwCEAcybHvg0ayDivhqg5IRys8omLbTMnrhRnPDtZF1U3R139IGoj254sK1LGXhTyHXrOIqFZUNgWg2/b5YOQEXDOJ06tAyg1oIYMom3P2tiMV6jKLrSA+8thcch19sA5rJh6zVqYenV7QVad97bYIyfF6VQrRq0ijqLTs3KR88ajWHHJFoKl3MfETpAwRR4cA0mABjQrZhm0000oOZt/fPEtOiAPU/mHmZgf0wrQ1kWY8pQW1mx21bYgTiNJbLReOop2PfBZoUVgjTvfGVqzEyjQvIQMBswgohSV0LDHcc8T8Ty6oAWI1EbYjy7KG1oCxHXGxnFc6mp6ievLDUJ4FmUqo7HSx1D7ptgVqraoaibH64YZrPIHAFABuuOzxI7GmtsakL0QHTzAY6GBQdBfEhyzoddNz8rfXGNnm1fAFA2MYPQh1F5nfBDRC2ZruSXRSB96RMYMyPEqbnSWC9iN8dZIQNOie+NZrgusgmFPKMKx0N6eTpnZpPTAXFfDvmiQDPYYhTJuuzNqGC6eezNMfFI7nATYasCoZPyKQUwHUzMdeuJ6eZLgBNJMSffG/8AGlqTrBk72wj4lSKuKuVsfvLsDgu3sFUWLJVwDDhieQXb54yrlwJ0qoMz6jhbkuKeaukDQ43B/bB9Hhpe5JJ54xjt88qwJB9hjhhSq2NNgeTDDGnllUQUBbkcd0CFsY+WBYRQazUvSzGOTc/Y4Lo5RXALNq7zjXFMyjjTEz2wu4fRenLIWj8B2xjDvL0qaAhQPngetWYm76QNotiMVPNIg6Y3HPHNekuxM9jfGsNBGazYUDSNR5nElNw6+sWjniOjQGmwtgWk5LEaRbAf0an5NVOFZeQ1tU2O+N/bqgbRUp+gbODbtI5Y7XLs1+c+2JRkWaVfY8wcb9mOK2YZCB+LpjgUmaWACWsd5wBmKVTKt65q0vxblffth9leIU3pTTE22wy1gAFQy5BlmYiL46WkAfgMdScbmq1wdIxKKam7uSOnfAMV7inhSlUl6b+W+4vOIuFcYq0G8nNjUp2fcYsTeWNo+m+Bc2yVUKtTkYbewUE0wHvTAKnmcR1eGtvrAPYYT5ZKuWAaiC9Lmh3HthvlayVzIc912vjZMcNlaa/GSx74gq0qVddJp7fCwEEdDhg60wwXT+8470sSQqADGMK+F5l8tUNHMVdSR6GPO+3ywaMs1SYaFGwBxLn+F+dT0tAYfCYuDik/b8zkKxFX+YhPxdsFK0B4ZcadNFOncztE3wUaa81U/PAPC/EVGstiJPIYlqZ6nMAx2g4GQ4FeWW8FbYlrZFACwsRfGsZgWYWVFNQb3GxGMydEkm3qGMxmCYIbMFfTWp26jpgTQKRL0jqT8M7HGsZhkKwvw7x5arlHGkjFhq5m+lBJxmMwskrDFmaXO+ODlJNzjMZibwUCaWSUXgYgr5SkQZAHfGYzBAKqvDEJlGg41Q4jUoOqPsd2xmMw6Axu5ercG3XES01U3O2/PGYzCmNVM8gICIWJ7Yjz61QR93tE4zGYNGTyQLRYmRZhzHPEzX39L8z1xmMwo6JxmFpiCxJONjNKVlVv0xrGYy+QNnQFVtgFGNimYh6kjtbGYzBASq9MAgX6zfFd4tlRl5rUWKzuvLGYzBjsWQfwfiS10CavUN8H1+Gxcm2MxmM8MyeCGaQGxYjpiHMZ2oP8qnA741jMMEzKvXnU2mDuMQ16OhzWpWb7yjYj+uMxmB5Ahhw/itOqCygBxuDvjqnxJpjQZxmMwaoyybzaVANa1A08uYwDmsu9RdNQCCMbxmMKIF8KaTroVII+71wQ1dls6HUMaxmMpZNR/9k=" alt="Colillas en la acera" />
+          <div class="galeria-overlay"><span></span></div>
+        </div>
+        <div class="galeria-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY-DJf0PQU6m4UdRJO9FyTzi9L3NKep_qvdw&s" alt="" />
+          <div class="galeria-overlay"><span></span></div>
+        </div>
+        <div class="galeria-item">
+          <img src="data:image/jpeg;base64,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" alt="Naturaleza en riesgo" />
+          <div class="galeria-overlay"><span></span></div>
+        </div>
+        <div class="galeria-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRYN3ez9wn9Le6QAhpL7ZFjIRHkq6c7ZsuBQ&s" alt="" />
+          <div class="galeria-overlay"><span></span></div>
+        </div>
+        <div class="galeria-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Nltq5v5ROUYq-cek9UjREeSUd7ljyr_eQQ&s" alt="" />
+          <div class="galeria-overlay"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUEGO: SOPA DE LETRAS -->
+  <section class="section section-juego" id="juego">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mini Juego</span>
+        <h2 class="section-title">Sopa de letras ambiental</h2>
+        <p class="juego-sub">Encuentra las 10 palabras relacionadas con el problema de las colillas en Tuxtla.<br/>Arrastra o toca las letras para seleccionarlas.</p>
+      </div>
+      <div class="juego-layout">
+
+        <!-- Panel izquierdo -->
+        <div class="juego-words-panel">
+          <h3 class="words-title">Palabras a encontrar</h3>
+          <ul class="words-list" id="wordsList"></ul>
+          <div class="juego-score-wrap">
+            <div class="juego-score"><span id="scoreNum">0</span>/<span id="scoreTotal">10</span></div>
+            <p class="score-label">encontradas</p>
+          </div>
+          <div class="juego-timer-wrap">&#9201; <span id="timerDisplay">02:00</span></div>
+          <button class="juego-reset-btn" id="juegoReset">&#128260; Nueva partida</button>
+        </div>
+
+        <!-- Tablero central -->
+        <div class="juego-board-wrap">
+          <div class="juego-board" id="juegoBoard"></div>
+          <div class="juego-win-overlay" id="juegoWin">
+            <div class="win-box">
+              <div class="win-emoji">&#127807;</div>
+              <h3>&#161;Excelente!</h3>
+              <p>Encontraste todas las palabras.<br/>&#161;Eres un defensor del medio ambiente!</p>
+              <button class="juego-reset-btn" id="juegoResetWin">Jugar de nuevo</button>
+            </div>
+          </div>
+          <div class="juego-lose-overlay" id="juegoLose">
+            <div class="win-box lose">
+              <div class="win-emoji">&#9200;</div>
+              <h3>&#161;Tiempo agotado!</h3>
+              <p>Encontraste <span id="loseFinal">0</span> de 10 palabras.<br/>&#161;Int&#233;ntalo de nuevo!</p>
+              <button class="juego-reset-btn" id="juegoResetLose">Intentar de nuevo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel derecho -->
+        <div class="juego-fact-panel">
+          <h3 class="words-title">&#128161; &#191;Sab&#237;as que&#8230;?</h3>
+          <div class="fact-box" id="factBox">
+            <p id="factText">Encuentra una palabra para descubrir un dato curioso sobre las colillas.</p>
+          </div>
+          <div class="found-words-log">
+            <h4>Encontradas:</h4>
+            <div id="foundList"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORAMA -->
+  <section class="section section-memorama" id="memorama">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mini Juego 2</span>
+        <h2 class="section-title">Memorama de palabras</h2>
+        <p class="juego-sub">Encuentra los pares de tarjetas: una muestra la palabra y la otra su definición ambiental. ¡Pon a prueba tu memoria!</p>
+      </div>
+
+      <div class="mem-stats-bar">
+        <div class="mem-stat">
+          <span class="mem-stat-num" id="memMoves">0</span>
+          <span class="mem-stat-label">Movimientos</span>
+        </div>
+        <div class="mem-stat">
+          <span class="mem-stat-num" id="memPairs">0</span>/<span class="mem-stat-num">8</span>
+          <span class="mem-stat-label">Pares</span>
+        </div>
+        <div class="mem-stat">
+          <span class="mem-stat-num" id="memTimer">00:00</span>
+          <span class="mem-stat-label">Tiempo</span>
+        </div>
+        <button class="juego-reset-btn mem-reset-btn" id="memReset">&#128260; Nueva partida</button>
+      </div>
+
+      <div class="mem-board" id="memBoard"></div>
+
+      <div class="mem-win-overlay" id="memWin">
+        <div class="win-box mem-win-box">
+          <div class="win-emoji">&#127881;</div>
+          <h3>&#161;Felicidades!</h3>
+          <p>Completaste el memorama en<br/>
+            <strong id="memFinalMoves">0</strong> movimientos y <strong id="memFinalTime">0:00</strong></p>
+          <div class="mem-stars" id="memStars"></div>
+          <button class="juego-reset-btn" id="memResetWin">Jugar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <!-- CONTACTO / CTA -->
+  <section class="section section-dark" id="contacto">
+    <div class="container">
+      <div class="cta-wrap">
+        <span class="section-tag">Actúa Ya</span>
+        <h2 class="cta-title">Sé parte del cambio en Tuxtla</h2>
+        <p class="cta-sub">Únete a nuestra comunidad de ciudadanos comprometidos con el medio ambiente de Chiapas.</p>
+        <form class="cta-form" id="ctaForm"
+              action="https://formspree.io/f/xpqknyjl"
+              method="POST">
+
+          <!-- Campo oculto: asunto del correo que recibirás -->
+          <input type="hidden" name="_subject" value="🌿 Nueva participación — ColillasCero Tuxtla" />
+          <!-- Redirige a la misma página tras el envío (manejado por JS) -->
+          <input type="hidden" name="_next" value="" />
+
+          <input type="text"  name="nombre"         placeholder="Tu nombre"              id="formNombre" required />
+          <input type="email" name="email"           placeholder="Tu correo electrónico"  id="formEmail"  required />
+          <select             name="participacion"   id="formRol" required>
+            <option value="">¿Cómo quieres participar?</option>
+            <option value="Voluntario de limpieza">Voluntario de limpieza</option>
+            <option value="Difusión en redes">Difusión en redes</option>
+            <option value="Donación de ceniceros">Donación de ceniceros</option>
+            <option value="Talleres educativos">Talleres educativos</option>
+          </select>
+          <button type="submit" class="submit-btn" id="submitBtn">Quiero participar 🌿</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          ✅ ¡Gracias! Te contactaremos pronto para coordinar tu participación.
+        </div>
+        <div class="form-error" id="formError">
+          ❌ Ocurrió un error al enviar. Intenta de nuevo o escríbenos directamente.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🚬</span>
+        <strong>ColillasCero Tuxtla</strong>
+        <p>Iniciativa ciudadana por un Tuxtla Gutiérrez más limpio y verde.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#problema">El Problema</a>
+        <a href="#datos">Datos</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <p class="footer-copy">© 2025 ColillasCero Tuxtla Gutiérrez, Chiapas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
